@@ -116,11 +116,13 @@ gateway:
 
   throttle:
     # API rate limits in requests per minute, except `auth` (per second).
-    # Scopes: impersonate, auth, user, agent, run_status, run_lineage, run, run_create, anon, checks.
+    # Scopes: impersonate, auth, auth_login, auth_email, user, agent, run_status, run_lineage, run, run_create, anon, checks.
     # Scopes not listed keep their defaults.
     rates: {}
     #   run: 600
     #   user: 240
+    # Addresses your load balancers append to X-Forwarded-For, e.g. 2 behind a Google Cloud load balancer.
+    # numProxies: 2
 
 agent:
   token:

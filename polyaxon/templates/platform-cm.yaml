@@ -69,6 +69,9 @@ data:
   {{- range $scope, $rate := .Values.gateway.throttle.rates }}
   POLYAXON_THROTTLE_RATES_{{ $scope | upper | replace "-" "_" }}: {{ $rate | quote }}
   {{- end }}
+  {{- if .Values.gateway.throttle.numProxies }}
+  POLYAXON_THROTTLE_NUM_PROXIES: {{ .Values.gateway.throttle.numProxies | quote }}
+  {{- end }}
   # DB
   POLYAXON_DB_USER: {{ template "pgsql.user" . }}
   POLYAXON_DB_NAME: {{ template "pgsql.database" . }}
