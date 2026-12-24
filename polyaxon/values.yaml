@@ -433,9 +433,10 @@ postgresql:
   service:
     ports:
       postgresql: 5432
-  persistence:
-    enabled: false
-    size: 2Gi
+  primary:
+    persistence:
+      enabled: true
+      size: 8Gi
   master:
     affinity:
       podAffinity:
