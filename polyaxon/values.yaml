@@ -72,7 +72,7 @@ gateway:
   enabled: true
   useResolver: true
   image: polyaxon/polyaxon-api
-  imageTag: 2.22.0
+  imageTag: 2.23.0
   imagePullPolicy: IfNotPresent
   replicas: 1
   concurrency: 2
@@ -116,11 +116,13 @@ gateway:
 
   throttle:
     # API rate limits in requests per minute, except `auth` (per second).
-    # Scopes: impersonate, auth, user, agent, run_status, run_lineage, run, run_create, anon, checks.
+    # Scopes: impersonate, auth, auth_login, auth_email, user, agent, run_status, run_lineage, run, run_create, anon, checks.
     # Scopes not listed keep their defaults.
     rates: {}
     #   run: 600
     #   user: 240
+    # Addresses your load balancers append to X-Forwarded-For, e.g. 2 behind a Google Cloud load balancer.
+    # numProxies: 2
 
 agent:
   token:
@@ -131,7 +133,7 @@ agent:
   enableStatusFinalizers: true
   enableLogsFinalizers: false
   image: polyaxon/polyaxon-agent
-  imageTag: 2.22.0
+  imageTag: 2.23.0
   imagePullPolicy: IfNotPresent
   serviceAccountAnnotations: {}
   serviceAccountImagePullSecrets: []
@@ -153,7 +155,7 @@ operator:
   skipStatus: false
   leaderElection: false
   image: polyaxon/polyaxon-operator
-  imageTag: 2.22.0
+  imageTag: 2.23.0
   imagePullPolicy: IfNotPresent
   maxConcurrentReconciles: 8
   resources:
@@ -171,7 +173,7 @@ operator:
 scheduler:
   enabled: false
   image: polyaxon/polyaxon-scheduler
-  imageTag: 2.22.0
+  imageTag: 2.23.0
   imagePullPolicy: IfNotPresent
   replicas: 1
   concurrency: 2
@@ -196,7 +198,7 @@ scheduler:
 compiler:
   enabled: false
   image:
-  imageTag: 2.22.0
+  imageTag: 2.23.0
   imagePullPolicy: IfNotPresent
   replicas: 1
   concurrency: 2
@@ -221,7 +223,7 @@ compiler:
 worker:
   enabled: false
   image:
-  imageTag: 2.22.0
+  imageTag: 2.23.0
   imagePullPolicy: IfNotPresent
   replicas: 1
   concurrency: 2
@@ -246,7 +248,7 @@ worker:
 beat:
   enabled: false
   image:
-  imageTag: 2.22.0
+  imageTag: 2.23.0
   imagePullPolicy: IfNotPresent
   replicas: 1
   resources:
@@ -285,7 +287,7 @@ flower:
 
 notifier:
   image: polyaxon/polyaxon-events-handlers
-  imageTag: 2.22.0
+  imageTag: 2.23.0
   imagePullPolicy: IfNotPresent
   resources:
     limits:
@@ -301,7 +303,7 @@ notifier:
 
 cleaner:
   image: polyaxon/polyaxon-init
-  imageTag: 2.22.0
+  imageTag: 2.23.0
   imagePullPolicy: IfNotPresent
   resources:
     limits:
@@ -319,12 +321,12 @@ apiHooks: {}
 
 cleanHooks:
   image: polyaxon/polyaxon-cli
-  imageTag: 2.22.0
+  imageTag: 2.23.0
   imagePullPolicy: IfNotPresent
 
 init:
   image: polyaxon/polyaxon-init
-  imageTag: 2.22.0
+  imageTag: 2.23.0
   imagePullPolicy: IfNotPresent
   resources:
     limits:
@@ -336,7 +338,7 @@ init:
 
 sidecar:
   image: polyaxon/polyaxon-sidecar
-  imageTag: 2.22.0
+  imageTag: 2.23.0
   imagePullPolicy: IfNotPresent
   sleepInterval: 10
   syncInterval: 10
@@ -431,9 +433,10 @@ postgresql:
   service:
     ports:
       postgresql: 5432
-  persistence:
-    enabled: false
-    size: 2Gi
+  primary:
+    persistence:
+      enabled: true
+      size: 8Gi
   master:
     affinity:
       podAffinity:
